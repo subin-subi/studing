@@ -1,4 +1,4 @@
-import Company from "../../model/companyModel.js";
+import Brant from "../../model/brantModel.js";
 import Category from "../../model/categoryModel.js";
 import Product from "../../model/productModel.js";
 
@@ -9,14 +9,14 @@ import Product from "../../model/productModel.js";
 const getArchivedItems = async (req, res) => {
     try {
         // Fetch all archived items
-        const [companies, categories, products] = await Promise.all([
-            Company.find({ isHidden: true }).sort({ createdAt: -1 }),
+        const [brant, categories, products] = await Promise.all([
+            Brant.find({ isHidden: true }).sort({ createdAt: -1 }),
             Category.find({ isHidden: true }).sort({ createdAt: -1 }),
             Product.find({ isHidden: true }).sort({ createdAt: -1 })
         ]);
 
         res.render("admin/archived", {
-            companies,
+            br,
             categories,
             products
         });

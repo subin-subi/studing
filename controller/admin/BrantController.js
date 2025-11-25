@@ -1,5 +1,5 @@
 import { log } from "console";
-import Company from "../../model/companyModel.js"; 
+import Brant from "../../model/companyModel.js"; 
 
 const getCompany = async (req, res) => {
     try {

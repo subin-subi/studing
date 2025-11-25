@@ -53,35 +53,29 @@ res.render('admin/userList', {
 }
 
 
-const getToggle = async (req ,res)=>{
-    console.log(req.body)
-    try{
-        const userId = req.body.userId;
-        const user = await User.findById(userId)
+const getToggle = async (req, res) => {
+    try {
+        const { userId } = req.body;
+        const user = await User.findById(userId);
 
-
-        if(!user){
-            return res.status(404).json({error: 'User not found'})
+        if (!user) {
+            return res.status(404).json({ error: "User not found" });
         }
 
-user.blocked = !user.blocked;
-await user.save();
+        // Toggle block status
+        user.blocked = !user.blocked;
+        await user.save();
 
-// Return JSON response for API calls
-if(req.xhr|| req.headers.accept.includes('json') > -1){
-    return res.json({
-        success: true,
-        message: `User successfully ${user.blocked ? 'blocked' : 'unblocked'}`
-    })
-}
-
-res.redirect('/admin/userList')
-    }catch(error){
-        if(req.xhr || req.headers.accept.includes('json') > -1){
-            return res.status(500).json({error: 'Failed to update user status'})
-        }
-        res.status(500).send('Server error')
+        res.json({
+            success: true,
+            message: `User successfully ${user.blocked ? "blocked" : "unblocked"}`,
+            blocked: user.blocked
+        });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: "Failed to update user status" });
     }
-}
+};
+
 
 export default {getUserList, getToggle}

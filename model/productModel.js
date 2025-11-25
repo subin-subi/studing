@@ -1,67 +1,42 @@
 import mongoose from "mongoose";
 
-const productSchema = new mongoose.Schema({
-    productName: {
-        type: String,
-        required: true,
-        trim: true
+const productSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: [true, "Product name is required"],
     },
-    
-    
-    isActive: {
-        type: Boolean,
-        default: true
-    },
-    categoriesId: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "Category",
-        required: true,
-    },
-    companyId: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "Company",
-        required: true,
-    },
-    color: {
-        type: String,
-        required: true
+    category: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Category",
     },
     description: {
-        type: String,
-        required: true,
-        trim: true,
-        minLength: 10
+      type: String,
+      required: [true, "Product description is required"],
     },
-    price: {
-        type: Number,
-        required: true,
-        min: 0
+    brand: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Brand",
     },
-    rating: {
-        type: Number,
-        default: 0,
-        min: 0,
-        max: 5
+    status: {
+      type: String,
+      enum: ["active", "blocked"],
+      default: "active",
     },
-    stock: {
-        type: Number,
-        required: true,
-        min: 0
+    variants: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Variant",
+      },
+    ], 
+    createdAt: {
+      type: Date,
+      default: Date.now,
     },
-    media: {
-        coverImage: {
-            type: String,
-            required: true
-        },
-        subimage: [{
-            type: String,
-            required: true,
-            default: []
-        }]
-    }
-    
-    
-}, 
-{ timestamps: true });
+  },
+  { timestamps: true }
+);
 
-export default mongoose.model("Product", productSchema);
+const Product = mongoose.model("Product", productSchema);
+
+export default Product;

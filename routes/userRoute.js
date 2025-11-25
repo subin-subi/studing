@@ -2,7 +2,7 @@ import { Router } from "express";
 import authController from "../controller/user/signupController.js"; 
 import otpController from "../controller/user/otpController.js";
 import userMiddleware from "../middlewares/userMiddleware.js";
-import productController from "../controller/user/productController.js";
+// import productController from "../controller/user/productController.js";
 
 
 const route = Router();
@@ -43,15 +43,15 @@ route.get('/auth/google/callback', authController.getGoogleCallback);
 
 route.post("/logout", authController.getLogout)
 
-//////////////////////////////////////////////////////
+// //////////////////////////////////////////////////////
 
-route.get('/product', productController.getProduct);
+// route.get('/product', productController.getProduct);
 
-route.get("/productdetail/:id", productController.getProductDetail);
+// route.get("/productdetail/:id", productController.getProductDetail);
 
 export default route; 
 
 
 
-// google auth
-//56633159242-0c6c2bnrcquial130b54e42gi3urm6tb.apps.googleusercontent.com
+// // google auth
+// //56633159242-0c6c2bnrcquial130b54e42gi3urm6tb.apps.googleusercontent.com

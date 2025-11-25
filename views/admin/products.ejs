@@ -42,33 +42,36 @@
     <!-- Product Table -->
     <div class="overflow-hidden rounded-xl shadow-lg border border-gray-700">
       <table class="min-w-full divide-y divide-gray-700">
-        <thead class="bg-gray-800">
-          <tr>
-            <th class="px-6 py-4 text-left text-sm font-semibold">Image</th>
-            <th class="px-6 py-4 text-left text-sm font-semibold">Product</th>
-            <th class="px-6 py-4 text-left text-sm font-semibold">Price</th>
-            <th class="px-6 py-4 text-left text-sm font-semibold">Stock</th>
-            <th class="px-6 py-4 text-left text-sm font-semibold">Category</th>
-            <th class="px-6 py-4 text-left text-sm font-semibold">Action</th>
-          </tr>
-        </thead>
-        <tbody class="bg-black divide-y divide-gray-800">
-          <% products.forEach(product => { %>
-            <tr>
-              <td class="px-6 py-4">
-                <img src="<%= product.media && product.media.coverImage ? product.media.coverImage : '/images/default-product.jpg' %>" alt="Product Image" class="w-16 h-16 object-cover rounded" />
-              </td>
-              <td class="px-6 py-4"><%= product.productName %></td>
-              <td class="px-6 py-4">₹<%= product.price.toLocaleString() %></td>
-              <td class="px-6 py-4"><%= product.stock %></td>
-              <td class="px-6 py-4"><%= product.categoriesId.name %></td>
-              <td class="px-6 py-4 flex space-x-2">
-                <a href="/admin/edit-product/<%= product._id %>" class="bg-green-500 hover:bg-green-600 text-white font-semibold px-4 py-2 rounded transition">Edit</a>
-                <button onclick="confirmDelete('<%= product._id %>')" class="bg-red-500 hover:bg-red-600 text-white font-semibold px-4 py-2 rounded transition">Remove</button>
-              </td>
-            </tr>
-          <% }) %>
-        </tbody>
+       <thead class="bg-gray-800">
+  <tr>
+    <th class="px-6 py-4 text-left text-sm font-semibold">Image</th>
+    <th class="px-6 py-4 text-left text-sm font-semibold">Product</th>
+    <th class="px-6 py-4 text-left text-sm font-semibold">Price</th>
+    <th class="px-6 py-4 text-left text-sm font-semibold">Stock</th>
+    <th class="px-6 py-4 text-left text-sm font-semibold">Company</th> <!-- Added -->
+    <th class="px-6 py-4 text-left text-sm font-semibold">Category</th>
+    <th class="px-6 py-4 text-left text-sm font-semibold">Action</th>
+  </tr>
+</thead>
+<tbody class="bg-black divide-y divide-gray-800">
+  <% products.forEach(product => { %>
+    <tr>
+      <td class="px-6 py-4">
+        <img src="<%= product.media && product.media.coverImage ? product.media.coverImage : '/images/default-product.jpg' %>" alt="Product Image" class="w-16 h-16 object-cover rounded" />
+      </td>
+      <td class="px-6 py-4"><%= product.productName %></td>
+      <td class="px-6 py-4">₹<%= product.price.toLocaleString() %></td>
+      <td class="px-6 py-4"><%= product.stock %></td>
+      <td class="px-6 py-4"><%= product.company?.name || 'N/A' %></td> <!-- Added -->
+      <td class="px-6 py-4"><%= product.categoriesId.name %></td>
+      <td class="px-6 py-4 flex space-x-2">
+        <a href="/admin/edit-product/<%= product._id %>" class="bg-green-500 hover:bg-green-600 text-white font-semibold px-4 py-2 rounded transition">Edit</a>
+        <button onclick="confirmDelete('<%= product._id %>')" class="bg-red-500 hover:bg-red-600 text-white font-semibold px-4 py-2 rounded transition">Remove</button>
+      </td>
+    </tr>
+  <% }) %>
+</tbody>
+
       </table>
     </div>
   

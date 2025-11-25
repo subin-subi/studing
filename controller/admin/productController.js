@@ -38,7 +38,7 @@ const productUpload = multer({
   { name: 'subImages', maxCount: 4 }
 ]);
 
-// ✅ Get Products
+
 const getProducts = async (req, res) => {
   try {
     const page = parseInt(req.query.page) || 1;

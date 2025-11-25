@@ -22,7 +22,7 @@ app.use(express.urlencoded({ extended: true }));
 // Session middleware
 
 app.use(session({
-    secret: process.env.SESSION_SECRET, // This must be defined
+    secret: process.env.SESSION_SECRET, 
     resave: false,
     saveUninitialized: false,
     cookie: {
